@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Theme */
+    --background: 0 0% 96%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 252 65% 34%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 72 100% 50%;
+    --accent-foreground: 240 10% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 85%;
+    --input: 240 5.9% 90%;
+    --ring: 252 65% 34%;
+    --radius: 0.625rem;
+    
+    /* Custom SkillGrade Colors */
+    --sg-violet: 252 65% 34%;
+    --sg-lime: 72 100% 50%;
+    --sg-dark: 0 0% 8%;
+    --sg-light: 0 0% 96%;
+  }
+
+  .dark {
+    /* Dark Theme - Neon Violet */
+    --background: 252 65% 20%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 72 100% 50%;
+    --primary-foreground: 240 10% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 72 100% 50%;
+    --accent-foreground: 240 10% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 20%;
+    --input: 240 3.7% 15.9%;
+    --ring: 72 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Dot Grid Overlay */
+  .dot-grid {
+    background-image: radial-gradient(circle, rgba(246,246,246,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  
+  .dot-grid-dark {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  
+  /* Neon Card Styles */
+  .neon-card {
+    @apply rounded-[28px] border-2 transition-all duration-300;
+    border-color: rgba(246,246,246,0.14);
+  }
+  
+  .neon-card:hover {
+    border-color: hsl(var(--accent));
+  }
+  
+  /* Pill Button */
+  .btn-pill {
+    @apply rounded-full px-6 py-3 font-medium transition-all duration-200;
+  }
+  
+  /* Accent Button */
+  .btn-accent {
+    @apply btn-pill bg-[#CFFF00] text-gray-900 hover:bg-[#b8e600] hover:scale-105;
+  }
+  
+  /* Outline Button */
+  .btn-outline {
+    @apply btn-pill border-2 border-[#CFFF00] text-[#CFFF00] hover:bg-[#CFFF00] hover:text-gray-900;
+  }
+  
+  /* Progress Bar Animation */
+  .progress-bar {
+    @apply h-2 rounded-full bg-gray-700 overflow-hidden;
+  }
+  
+  .progress-bar-fill {
+    @apply h-full bg-[#CFFF00] transition-all duration-1000 ease-out;
+    transform-origin: left;
+  }
+  
+  /* Badge Circle Animation */
+  .badge-circle {
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    animation: drawCircle 1s ease-out forwards;
+  }
+  
+  @keyframes drawCircle {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  
+  /* Card Stack Effect */
+  .card-stack {
+    @apply relative;
+  }
+  
+  .card-stack-item {
+    @apply absolute transition-all duration-500;
+  }
+  
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#CFFF00] to-[#a8d600];
+  }
+  
+  /* Glass Effect */
+  .glass {
+    @apply backdrop-blur-md bg-black/40;
+  }
+  
+  /* Section Base */
+  .section-pinned {
+    @apply w-screen h-screen relative overflow-hidden;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+}
